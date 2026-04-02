@@ -1,5 +1,21 @@
 [
   {
+    "id": 5,
+    "tipo": "Computador",
+    "modelo": "Lenovo ThinkCentre",
+    "colaborador": "Pedro Costa",
+    "setor": "Comercial",
+    "criado_em": "2026-04-02T12:37:48.646Z"
+  },
+  {
+    "id": 4,
+    "tipo": "Computador",
+    "modelo": "Lenovo ThinkCentre",
+    "colaborador": "Pedro Costa",
+    "setor": "Comercial",
+    "criado_em": "2026-04-02T12:37:39.670Z"
+  },
+  {
     "id": 3,
     "tipo": "Monitor",
     "modelo": "LG 27 inch",

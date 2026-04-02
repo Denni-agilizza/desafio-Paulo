@@ -55,7 +55,7 @@ export default function App() {
     <div className="app-container">
       <header className="header">
         <div className="header-content">
-          <h1>🖥️ Inventário de Hardware de TI</h1>
+          <h1>AGILLIZZA HARDWARE INVENTORY</h1>
           <p>Gerenciar e rastrear ativos de tecnologia da empresa</p>
         </div>
       </header>

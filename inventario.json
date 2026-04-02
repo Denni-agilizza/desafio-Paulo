@@ -1,42 +1,161 @@
-[
-  {
-    "id": 5,
-    "tipo": "Computador",
-    "modelo": "Lenovo ThinkCentre",
-    "colaborador": "Pedro Costa",
-    "setor": "Comercial",
-    "criado_em": "2026-04-02T12:37:48.646Z"
-  },
-  {
-    "id": 4,
-    "tipo": "Computador",
-    "modelo": "Lenovo ThinkCentre",
-    "colaborador": "Pedro Costa",
-    "setor": "Comercial",
-    "criado_em": "2026-04-02T12:37:39.670Z"
-  },
-  {
-    "id": 3,
-    "tipo": "Monitor",
-    "modelo": "LG 27 inch",
-    "colaborador": "Maria Santos",
-    "setor": "RH",
-    "criado_em": "2026-04-02T12:36:33.230Z"
-  },
-  {
-    "id": 2,
-    "tipo": "Notebook",
-    "modelo": "Dell Inspiron 15",
-    "colaborador": "Jo�o Silva",
-    "setor": "TI",
-    "criado_em": "2026-04-02T12:36:33.166Z"
-  },
-  {
-    "id": 1,
-    "tipo": "Notebook",
-    "modelo": "Dell Inspiron 15",
-    "colaborador": "Jo�o Silva",
-    "setor": "TI",
-    "criado_em": "2026-04-02T12:35:31.932Z"
-  }
-]
+{
+  "categorias": [
+    {
+      "id": 1,
+      "nome": "Computadores",
+      "descricao": "Desktops e servidores",
+      "criada_em": "2026-04-02T13:20:52.040Z"
+    },
+    {
+      "id": 5,
+      "nome": "Impressoras",
+      "descricao": "Impressoras e scanners",
+      "criada_em": "2026-04-02T13:20:52.052Z"
+    },
+    {
+      "id": 4,
+      "nome": "Monitores",
+      "descricao": "Telas e displays",
+      "criada_em": "2026-04-02T13:20:52.051Z"
+    },
+    {
+      "id": 2,
+      "nome": "Notebooks",
+      "descricao": "Laptops e ultrabooks",
+      "criada_em": "2026-04-02T13:20:52.047Z"
+    },
+    {
+      "id": 3,
+      "nome": "Periféricos",
+      "descricao": "Mouse, teclados, webcams",
+      "criada_em": "2026-04-02T13:20:52.049Z"
+    }
+  ],
+  "equipamentos": [
+    {
+      "id": 9,
+      "categoria_id": 2,
+      "tipo": "Impressora",
+      "modelo": "HP LaserJet Pro M428fdw",
+      "status": "disponível",
+      "responsavel": null,
+      "setor": null,
+      "descricao": "Impressora multifuncional",
+      "criado_em": "2026-04-02T13:20:52.080Z",
+      "categoria_nome": "Notebooks"
+    },
+    {
+      "id": 8,
+      "categoria_id": 3,
+      "tipo": "Monitor",
+      "modelo": "LG 24UP550",
+      "status": "indisponível",
+      "responsavel": null,
+      "setor": null,
+      "descricao": "24\" 4K IPS",
+      "criado_em": "2026-04-02T13:20:52.078Z",
+      "categoria_nome": "Periféricos"
+    },
+    {
+      "id": 7,
+      "categoria_id": 1,
+      "tipo": "Monitor",
+      "modelo": "Dell U2720Q",
+      "status": "disponível",
+      "responsavel": null,
+      "setor": null,
+      "descricao": "27\" 4K IPS",
+      "criado_em": "2026-04-02T13:20:52.075Z",
+      "categoria_nome": "Computadores"
+    },
+    {
+      "id": 6,
+      "categoria_id": 5,
+      "tipo": "Webcam",
+      "modelo": "Logitech C920",
+      "status": "disponível",
+      "responsavel": null,
+      "setor": null,
+      "descricao": "Full HD 1080p",
+      "criado_em": "2026-04-02T13:20:52.073Z",
+      "categoria_nome": "Impressoras"
+    },
+    {
+      "id": 5,
+      "categoria_id": 1,
+      "tipo": "Teclado",
+      "modelo": "Corsair K95 Platinum",
+      "status": "disponível",
+      "responsavel": null,
+      "setor": null,
+      "descricao": "Teclado mecânico RGB",
+      "criado_em": "2026-04-02T13:20:52.068Z",
+      "categoria_nome": "Computadores"
+    },
+    {
+      "id": 4,
+      "categoria_id": 2,
+      "tipo": "Mouse",
+      "modelo": "Logitech MX Master 3",
+      "status": "disponível",
+      "responsavel": null,
+      "setor": null,
+      "descricao": "Mouse sem fio",
+      "criado_em": "2026-04-02T13:20:52.064Z",
+      "categoria_nome": "Notebooks"
+    },
+    {
+      "id": 3,
+      "categoria_id": 5,
+      "tipo": "Notebook",
+      "modelo": "MacBook Pro 14\"",
+      "status": "manutenção",
+      "responsavel": null,
+      "setor": null,
+      "descricao": "M2, 16GB RAM",
+      "criado_em": "2026-04-02T13:20:52.061Z",
+      "categoria_nome": "Impressoras"
+    },
+    {
+      "id": 2,
+      "categoria_id": 4,
+      "tipo": "Notebook",
+      "modelo": "Dell Inspiron 15",
+      "status": "disponível",
+      "responsavel": null,
+      "setor": null,
+      "descricao": "Intel i5, 8GB RAM",
+      "criado_em": "2026-04-02T13:20:52.057Z",
+      "categoria_nome": "Monitores"
+    },
+    {
+      "id": 1,
+      "categoria_id": 2,
+      "tipo": "Computador",
+      "modelo": "HP EliteDesk 800",
+      "status": "disponível",
+      "responsavel": null,
+      "setor": null,
+      "descricao": "Intel i7, 16GB RAM",
+      "criado_em": "2026-04-02T13:20:52.054Z",
+      "categoria_nome": "Notebooks"
+    }
+  ],
+  "requisicoes": [
+    {
+      "id": 1,
+      "equipamento_id": 1,
+      "usuario_nome": "João Silva",
+      "usuario_email": "joao@example.com",
+      "usuario_setor": "TI",
+      "justificativa": "Preciso de um novo computador para desenvolvimento",
+      "status": "pendente",
+      "requisitado_em": "2026-04-02T13:21:11.431Z",
+      "respondido_em": null,
+      "tipo": "Computador",
+      "modelo": "HP EliteDesk 800",
+      "categoria_nome": "Notebooks"
+    }
+  ],
+  "exportado_em": "2026-04-02T14:31:08.510Z"
+}

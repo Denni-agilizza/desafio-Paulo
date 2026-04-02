@@ -1,18 +1,6 @@
 
-> desafio-paulo@1.0.0 start
-> npm run build && node server.js
+> desafio-paulo@1.0.0 server
+> node server.js
 
-
-> desafio-paulo@1.0.0 build
-> vite build
-
-[36mvite v8.0.3 [32mbuilding client environment for production...[36m[39m
-[2Ktransforming...✓ 18 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.47 kB │ gzip:  0.32 kB
-dist/assets/index-Clt9Md5i.css    5.41 kB │ gzip:  1.58 kB
-dist/assets/index-B0Vjcl9q.js   196.65 kB │ gzip: 62.00 kB
-
-[32m✓ built in 157ms[39m
 ✅ Servidor rodando em http://localhost:3000
+💾 Dados salvos em inventario.json

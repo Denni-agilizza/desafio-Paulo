@@ -6,6 +6,7 @@ const SETORES = ['RH', 'Comercial', 'TI', 'Financeiro', 'Operacional', 'Administ
 export default function Form({ onSubmit }) {
   const [formData, setFormData] = useState({
     tipo: '',
+    tipoCustom: '',
     modelo: '',
     colaborador: '',
     setor: ''
@@ -32,6 +33,9 @@ export default function Form({ onSubmit }) {
     const newErrors = {};
 
     if (!formData.tipo.trim()) newErrors.tipo = 'Selecione um tipo';
+    if (formData.tipo === 'Outro' && !formData.tipoCustom.trim()) {
+      newErrors.tipoCustom = 'Descreva o novo tipo de equipamento';
+    }
     if (!formData.modelo.trim()) newErrors.modelo = 'Modelo é obrigatório';
     if (!formData.colaborador.trim()) newErrors.colaborador = 'Nome do colaborador é obrigatório';
     if (!formData.setor.trim()) newErrors.setor = 'Selecione um setor';
@@ -47,11 +51,18 @@ export default function Form({ onSubmit }) {
       return;
     }
 
-    onSubmit(formData);
+    // Se tipo é "Outro", usar tipoCustom como o tipo
+    const dataToSubmit = {
+      ...formData,
+      tipo: formData.tipo === 'Outro' ? formData.tipoCustom : formData.tipo
+    };
+
+    onSubmit(dataToSubmit);
 
     // Limpar formulário
     setFormData({
       tipo: '',
+      tipoCustom: '',
       modelo: '',
       colaborador: '',
       setor: ''
@@ -76,6 +87,22 @@ export default function Form({ onSubmit }) {
         </select>
         {errors.tipo && <span className="error-message">{errors.tipo}</span>}
       </div>
+
+      {formData.tipo === 'Outro' && (
+        <div className="form-group">
+          <label htmlFor="tipoCustom">Descrever Novo Tipo *</label>
+          <input
+            id="tipoCustom"
+            type="text"
+            name="tipoCustom"
+            placeholder="Ex: Webcam 4K, SSD Externo, Monitor Curvo"
+            value={formData.tipoCustom}
+            onChange={handleChange}
+            className={errors.tipoCustom ? 'input-error' : ''}
+          />
+          {errors.tipoCustom && <span className="error-message">{errors.tipoCustom}</span>}
+        </div>
+      )}
 
       <div className="form-group">
         <label htmlFor="modelo">Modelo / Marca *</label>

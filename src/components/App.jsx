@@ -1,95 +1,103 @@
-import { useState, useEffect } from 'react';
-import Form from './Form';
-import Table from './Table';
+import { useEffect, useMemo, useState } from 'react';
+import AdminDashboard from './Admin/AdminDashboard';
+import LoginAdmin from './LoginAdmin';
+import RunningText from './RunningText';
+import UserView from './User/UserView';
+
+function normalizePathname(pathname) {
+  if (!pathname || pathname === '/') {
+    return '/';
+  }
+
+  const normalized = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  return normalized || '/';
+}
 
 export default function App() {
-  const [equipamentos, setEquipamentos] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [message, setMessage] = useState({ type: '', text: '' });
+  const [pathname, setPathname] = useState(() => normalizePathname(window.location.pathname));
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(
+    () => window.sessionStorage.getItem('admin-authenticated') === 'true'
+  );
 
-  // Carregar equipamentos ao montar o componente
   useEffect(() => {
-    fetchEquipamentos();
+    function handleNavigation() {
+      setPathname(normalizePathname(window.location.pathname));
+    }
+
+    window.addEventListener('popstate', handleNavigation);
+    return () => window.removeEventListener('popstate', handleNavigation);
   }, []);
 
-  async function fetchEquipamentos() {
-    try {
-      setLoading(true);
-      const response = await fetch('/api/equipamentos');
-      if (!response.ok) throw new Error('Erro ao carregar equipamentos');
-      const data = await response.json();
-      setEquipamentos(data);
-    } catch (error) {
-      console.error('Erro:', error);
-      setMessage({ type: 'error', text: 'Erro ao carregar equipamentos' });
-    } finally {
-      setLoading(false);
+  function navigateTo(nextPath) {
+    const normalizedPath = normalizePathname(nextPath);
+
+    if (normalizedPath !== normalizePathname(window.location.pathname)) {
+      window.history.pushState({}, '', normalizedPath);
     }
+
+    setPathname(normalizedPath);
   }
 
-  async function handleAddEquipamento(formData) {
-    try {
-      const response = await fetch('/api/equipamentos', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
-
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error || 'Erro ao adicionar equipamento');
-      }
-
-      const newEquipamento = await response.json();
-      setEquipamentos([newEquipamento, ...equipamentos]);
-      setMessage({ type: 'success', text: 'Equipamento adicionado com sucesso!' });
-      setTimeout(() => setMessage({ type: '', text: '' }), 3000);
-    } catch (error) {
-      console.error('Erro:', error);
-      setMessage({ type: 'error', text: error.message });
-      setTimeout(() => setMessage({ type: '', text: '' }), 3000);
-    }
+  function handleAdminLogin() {
+    window.sessionStorage.setItem('admin-authenticated', 'true');
+    setIsAdminAuthenticated(true);
   }
+
+  function handleAdminLogout() {
+    window.sessionStorage.removeItem('admin-authenticated');
+    setIsAdminAuthenticated(false);
+    navigateTo('/');
+  }
+
+  const isAdminRoute = useMemo(() => pathname === '/admin', [pathname]);
 
   return (
     <div className="app-container">
       <header className="header">
         <div className="header-content">
           <h1>AGILLIZZA HARDWARE INVENTORY</h1>
-          <p>Gerenciar e rastrear ativos de tecnologia da empresa</p>
+          <p>Gestao de ativos de tecnologia</p>
         </div>
+
+        <nav className="header-nav">
+          <button
+            className={`nav-btn ${!isAdminRoute ? 'active' : ''}`}
+            onClick={() => navigateTo('/')}
+            type="button"
+          >
+            Usuario
+          </button>
+          <button
+            className={`nav-btn ${isAdminRoute ? 'active' : ''}`}
+            onClick={() => navigateTo('/admin')}
+            type="button"
+          >
+            Admin
+          </button>
+          {isAdminAuthenticated && isAdminRoute && (
+            <button className="nav-btn logout-btn" onClick={handleAdminLogout} type="button">
+              Sair
+            </button>
+          )}
+        </nav>
       </header>
 
+      <RunningText />
+
       <main className="main-content">
-        {message.text && (
-          <div className={`message message-${message.type}`}>
-            {message.text}
-          </div>
+        {isAdminRoute ? (
+          isAdminAuthenticated ? (
+            <AdminDashboard />
+          ) : (
+            <LoginAdmin onLogin={handleAdminLogin} />
+          )
+        ) : (
+          <UserView />
         )}
-
-        <div className="container-grid">
-          <section className="form-section">
-            <h2>Cadastrar Novo Equipamento</h2>
-            <Form onSubmit={handleAddEquipamento} />
-          </section>
-
-          <section className="table-section">
-            <h2>Equipamentos Cadastrados</h2>
-            {loading ? (
-              <div className="loading">Carregando...</div>
-            ) : equipamentos.length === 0 ? (
-              <div className="empty-state">
-                <p>Nenhum equipamento cadastrado ainda</p>
-              </div>
-            ) : (
-              <Table equipamentos={equipamentos} />
-            )}
-          </section>
-        </div>
       </main>
 
       <footer className="footer">
-        <p>&copy; 2026 Sistema de Inventário de TI | Desafio Paulo</p>
+        <p>&copy; 2026 Sistema de inventario de TI | Desafio Paulo</p>
       </footer>
     </div>
   );

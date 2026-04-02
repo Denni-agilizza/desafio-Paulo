@@ -1,0 +1,26 @@
+[
+  {
+    "id": 3,
+    "tipo": "Monitor",
+    "modelo": "LG 27 inch",
+    "colaborador": "Maria Santos",
+    "setor": "RH",
+    "criado_em": "2026-04-02T12:36:33.230Z"
+  },
+  {
+    "id": 2,
+    "tipo": "Notebook",
+    "modelo": "Dell Inspiron 15",
+    "colaborador": "Jo�o Silva",
+    "setor": "TI",
+    "criado_em": "2026-04-02T12:36:33.166Z"
+  },
+  {
+    "id": 1,
+    "tipo": "Notebook",
+    "modelo": "Dell Inspiron 15",
+    "colaborador": "Jo�o Silva",
+    "setor": "TI",
+    "criado_em": "2026-04-02T12:35:31.932Z"
+  }
+]
